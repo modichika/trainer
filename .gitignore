@@ -5,6 +5,7 @@ manifests/external-crds/
 .specify/
 .claude/
 specs/
+.venv/
 # IDEs
 .vscode/
 __debug_bin
