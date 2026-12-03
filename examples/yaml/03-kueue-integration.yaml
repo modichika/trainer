@@ -70,7 +70,6 @@ spec:
       limits:
         cpu: "4"
         memory: "8Gi"
-
 ---
 # Reference LocalQueue (apply separately if needed):
 #
