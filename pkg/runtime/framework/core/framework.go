@@ -206,6 +206,20 @@ func (f *Framework) RunComponentBuilderPlugins(ctx context.Context, info *runtim
 	return objs, nil
 }
 
+// RunComponentDeleterPlugins aggregates the objects returned by all ComponentDeleterPlugins.
+// It performs no deletion itself.
+func (f *Framework) RunComponentDeleterPlugins(ctx context.Context, trainJob *trainer.TrainJob) ([]client.Object, error) {
+	var objs []client.Object
+	for _, plugin := range f.componentDeleterPlugins {
+		components, err := plugin.Delete(ctx, trainJob)
+		if err != nil {
+			return nil, err
+		}
+		objs = append(objs, components...)
+	}
+	return objs, nil
+}
+
 func (f *Framework) RunTrainJobStatusPlugin(ctx context.Context, trainJob *trainer.TrainJob) (*applyconfig.TrainJobStatusApplyConfiguration, error) {
 	if f.trainJobStatusPlugin != nil {
 		return f.trainJobStatusPlugin.Status(ctx, trainJob)
